@@ -1,18 +1,18 @@
 
-USE diario_de_treino;
+USE seutreinoemdia;
 
 
-INSERT INTO usuario (nome, email, senha)
+INSERT INTO usuarios (nome, email, senha)
 VALUES
 ('Carlos Silva', 'carlos@email.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.'),
 ('Pedro Santos', 'pedro@email.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.');
 
 
-SET @carlos = (SELECT id FROM usuario WHERE email = 'carlos@email.com');
-SET @pedro = (SELECT id FROM usuario WHERE email = 'pedro@email.com');
+SET @carlos = (SELECT id FROM usuarios WHERE email = 'carlos@email.com');
+SET @pedro = (SELECT id FROM usuarios WHERE email = 'pedro@email.com');
 
 
-INSERT INTO exercicio
+INSERT INTO exercicios
 (usuario_id, dia_treino, nome_exercicio, series, repeticoes, carga_kg)
 VALUES
 (@carlos, 'A', 'Supino reto', 3, 12, 30.00),
@@ -28,7 +28,7 @@ VALUES
 (@carlos, 'C', 'Cadeira extensora', 3, 12, 30.00);
 
 
-INSERT INTO exercicio
+INSERT INTO exercicios
 (usuario_id, dia_treino, nome_exercicio, series, repeticoes, carga_kg)
 VALUES
 (@pedro, 'A', 'Supino reto', 4, 10, 45.00),
